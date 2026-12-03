@@ -10,23 +10,14 @@ An in-memory Spring Boot API and standalone Angular dashboard for reviewing the 
 
 ## Run
 
-The API and dashboard default to the full available dataset range (October 1–30, 2026). The date picker is bounded to the dates present in the dataset and requests only records in the selected range. Requires Java 17+, Maven, Node.js 18+, and npm.
-
-Start the API:
+Requires Java 17+, Maven, Node.js, and npm. From the project root, run this single command to install frontend dependencies and start both applications:
 
 ```sh
-cd backend
-mvn spring-boot:run
+npm install --prefix frontend && { (cd backend && mvn spring-boot:run) & (cd frontend && NG_CLI_ANALYTICS=false npm start) & wait; }
 ```
 
-Start the Angular app in another terminal:
+Then open [http://localhost:4200](http://localhost:4200) in your browser. The Angular dev server proxies `/api` requests to the Spring Boot API at http://localhost:8080. Both applications stop with Ctrl+C.
 
-```sh
-cd frontend
-npm install
-npm start
-```
-
-Open http://localhost:4200. The dev server proxies `/api` to the API at http://localhost:8080. Optional API parameters are `from`, `to` (ISO date), and `service`; omitted dates default to the full available dataset range.
+The API and dashboard default to the full available dataset range (October 1–30, 2026). The date picker is bounded to the dates present in the dataset and requests only records in the selected range. Optional API parameters are `from`, `to` (ISO date), and `service`; omitted dates default to the full available dataset range.
 
 Run backend tests with `cd backend && mvn test`.
